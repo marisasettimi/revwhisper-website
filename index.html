@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon-light.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:wght@200;300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -36,12 +36,15 @@ body{font-family:'DM Sans','system-ui','Helvetica Neue',sans-serif;background:#f
   --gold-bg:#EDE6D6;
   --gold-bd:#C9B87E;
   --g50:#faf9f8;--g100:#f3f1ef;--g200:#E0DCDA;--g300:#ccc8c5;--g400:#a39e9b;--g500:#706b68;--g700:#48433f;
-  --radius:8px;--radius-sm:6px;
+  --radius:8px;--radius-sm:6px;--radius-lg:12px;--radius-xl:16px;
   --sh-sm:0 1px 3px rgba(50,48,47,.06),0 1px 2px rgba(50,48,47,.04);
   --sh:0 4px 16px rgba(50,48,47,.07),0 2px 6px rgba(50,48,47,.04);
   --sh-lg:0 16px 48px rgba(50,48,47,.1),0 4px 12px rgba(50,48,47,.05);
+  --sh-xl:0 8px 16px rgba(50,48,47,.05),0 16px 48px rgba(50,48,47,.1);
   --heading:'Lora','Georgia',serif;
   --body:'DM Sans','system-ui','Helvetica Neue',sans-serif;
+  --mono:'DM Mono','SF Mono','Fira Code',monospace;
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
 }
 .w{max-width:1100px;margin:0 auto;padding:0 28px}
 section{padding:120px 0}
@@ -60,14 +63,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--black)}
 .lm{width:34px;height:34px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ln{font-family:var(--heading);font-size:16px;font-weight:600;letter-spacing:-.02em}
-.btn-pill{background:var(--black);color:#fff;padding:8px 20px;border-radius:var(--radius-sm);font-size:13px;font-weight:400;text-decoration:none;transition:opacity .15s,transform .15s;white-space:nowrap}
-.btn-pill:hover{opacity:.82;transform:translateY(-1px)}
-.btn-primary{display:inline-flex;align-items:center;gap:6px;background:var(--black);color:#fff;font-size:13px;font-weight:400;letter-spacing:0;padding:12px 24px;border-radius:var(--radius-sm);text-decoration:none;transition:opacity .15s,transform .15s}
-.btn-primary:hover{opacity:.82;transform:translateY(-2px)}
-.btn-outline{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--black);font-size:13px;font-weight:400;padding:11px 22px;border-radius:var(--radius-sm);text-decoration:none;border:1.5px solid var(--g200);transition:border-color .15s,box-shadow .15s}
-.btn-outline:hover{border-color:var(--g300);box-shadow:var(--sh-sm)}
+.btn-pill{background:var(--accent);color:#fff;padding:8px 20px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;text-decoration:none;transition:background .15s var(--ease-out),transform .25s var(--ease-out);white-space:nowrap}
+.btn-pill:hover{background:#3d5736;transform:translateY(-1px)}
+.btn-primary{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;font-size:13px;font-weight:500;letter-spacing:0;padding:14px 28px;border-radius:var(--radius-sm);text-decoration:none;transition:background .15s var(--ease-out),transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.btn-primary:hover{background:#3d5736;transform:translateY(-2px);box-shadow:0 4px 12px rgba(74,103,65,.2)}
+.btn-outline{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--black);font-size:13px;font-weight:500;padding:13px 26px;border-radius:var(--radius-sm);text-decoration:none;border:1.5px solid var(--g200);transition:border-color .15s var(--ease-out),box-shadow .25s var(--ease-out),transform .25s var(--ease-out)}
+.btn-outline:hover{border-color:var(--g300);box-shadow:var(--sh-sm);transform:translateY(-1px)}
 #hero{padding:150px 0 100px;text-align:center;position:relative}
-.hero-glow{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:800px;height:500px;background:radial-gradient(ellipse at 50% 40%,rgba(74,103,65,.07) 0%,transparent 65%);pointer-events:none}
+.hero-glow{position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse at 50% 40%,rgba(74,103,65,.08) 0%,rgba(74,103,65,.03) 40%,transparent 70%);pointer-events:none}
 .hero-badge-wrap{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px}
 .hero-badge-icon{flex-shrink:0}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-light);border:1px solid var(--accent-border);color:var(--accent);font-size:12px;font-weight:600;padding:5px 14px 5px 10px;border-radius:var(--radius-sm)}
@@ -82,7 +85,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .ht-sep{width:3px;height:3px;border-radius:50%;background:var(--g300)}
 .mockup-wrap{margin-top:64px;max-width:940px;margin-left:auto;margin-right:auto;position:relative}
 .mockup-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,#fff);pointer-events:none;border-radius:var(--radius)}
-.browser{background:#fff;border:1px solid var(--g200);border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh-lg),0 0 0 1px rgba(50,48,47,.02)}
+.browser{background:#fff;border:1px solid var(--g200);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--sh-xl),0 0 0 1px rgba(50,48,47,.02)}
 .browser-bar{display:flex;align-items:center;gap:6px;padding:12px 18px;background:var(--g50);border-bottom:1px solid var(--g200)}
 .bd{width:10px;height:10px;border-radius:50%}
 .burl{margin-left:8px;font-size:12px;color:var(--g400);background:#fff;border:1px solid var(--g200);padding:3px 12px;border-radius:6px;flex:1;max-width:280px;font-family:var(--body);letter-spacing:.01em}
@@ -154,7 +157,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .pain-n{width:30px;height:30px;min-width:30px;border-radius:8px;border:1.5px solid var(--g200);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--g400);margin-top:2px}
 .pain-title{font-family:var(--heading);font-size:15px;font-weight:500;color:var(--black);margin-bottom:5px;letter-spacing:0}
 .pain-desc{font-size:14px;color:var(--g500);line-height:1.65;font-weight:300}
-.audit-card{background:#fff;border:1px solid var(--g200);border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh);margin-top:44px}
+.audit-card{background:#fff;border:1px solid var(--g200);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--sh-lg);margin-top:44px}
 .ac-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--g200);background:var(--g50)}
 .ac-title{font-size:13px;font-weight:600;color:var(--g700)}
 .ac-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--radius-sm);background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
@@ -167,26 +170,26 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .rv-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
 .rv-ok{background:var(--green-bg);color:var(--green);border-color:var(--green-bd)}
 .ac-gap{margin:16px 20px;padding:16px;background:var(--red-bg);border:1px solid var(--red-bd);border-radius:var(--radius-sm);text-align:center}
-.ac-gap-n{font-family:var(--heading);font-size:38px;font-weight:700;letter-spacing:-.04em;color:var(--red)}
+.ac-gap-n{font-family:var(--heading);font-size:36px;font-weight:700;letter-spacing:-.03em;color:var(--red)}
 .ac-gap-l{font-size:13px;color:var(--warn);margin-top:3px}
 .ac-img-wrap{position:relative;padding:14px 14px 0}
 .ac-fake-img{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;border:2px solid var(--red-bd);background:#8ba3b8}
 #agitate{background:#fff}
 .agitate-header{max-width:640px;margin-bottom:64px}
 .agitate-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ag-card{background:var(--g50);border:1px solid var(--g200);border-radius:var(--radius);padding:32px 30px;transition:box-shadow .2s,border-color .2s}
-.ag-card:hover{box-shadow:var(--sh);border-color:var(--g300)}
+.ag-card{background:var(--g50);border:1px solid var(--g200);border-radius:var(--radius-lg);padding:32px 30px;transition:box-shadow .25s var(--ease-out),border-color .25s var(--ease-out),transform .25s var(--ease-out)}
+.ag-card:hover{box-shadow:var(--sh);border-color:var(--g300);transform:translateY(-2px)}
 .ag-card.full{grid-column:1/-1}
 .ag-icon-box{width:44px;height:44px;min-width:44px;border-radius:var(--radius-sm);background:var(--black);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .ag-title{font-family:var(--heading);font-size:17px;font-weight:400;letter-spacing:-.01em;margin-bottom:10px}
 .ag-desc{font-size:14px;color:var(--g500);line-height:1.7;font-weight:300}
 .ag-stats{display:flex;gap:28px;margin-top:20px;padding-top:20px;border-top:1px solid var(--g200)}
-.ag-stat-n{font-family:var(--heading);font-size:30px;font-weight:700;letter-spacing:-.04em;color:var(--red)}
+.ag-stat-n{font-family:var(--heading);font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--red)}
 .ag-stat-l{font-size:12px;color:var(--g400);margin-top:2px}
 /* Airbnb Intel section */
 .ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ab-card{background:#fff;border:1.5px solid var(--g200);border-radius:var(--radius);overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.ab-card:hover{border-color:var(--g300);box-shadow:var(--sh)}
+.ab-card{background:#fff;border:1.5px solid var(--g200);border-radius:var(--radius-lg);overflow:hidden;transition:border-color .25s var(--ease-out),box-shadow .25s var(--ease-out),transform .25s var(--ease-out)}
+.ab-card:hover{border-color:var(--g300);box-shadow:var(--sh);transform:translateY(-2px)}
 .ab-card-hdr{display:flex;align-items:center;gap:14px;padding:22px 24px;border-bottom:1px solid var(--g200);background:var(--g50)}
 .ab-icon-box{width:40px;height:40px;min-width:40px;border-radius:var(--radius-sm);background:var(--black);display:flex;align-items:center;justify-content:center}
 .ab-card-title{font-family:var(--heading);font-size:16px;font-weight:400;letter-spacing:-.01em;color:var(--black)}
@@ -208,12 +211,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .ab-promo-desc{font-size:11px;color:var(--g400);line-height:1.5}
 /* Standalone callout */
 .rw-callout{margin-top:36px}
-.rw-callout-bubble{background:var(--black);border-radius:var(--radius);padding:32px 36px;display:flex;align-items:flex-start;gap:16px;max-width:760px;margin:0 auto;position:relative}
+.rw-callout-bubble{background:var(--black);border-radius:var(--radius-lg);padding:32px 36px;display:flex;align-items:flex-start;gap:16px;max-width:760px;margin:0 auto;position:relative}
 .rw-callout-bubble::after{content:'';position:absolute;top:-10px;left:48px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:10px solid var(--black)}
 .rw-callout-bubble p{font-size:16px;font-weight:500;color:rgba(255,255,255,.85);line-height:1.7;margin:0}
 /* Edge section */
 /* Photo before/after card */
-.photo-ba-card{background:#fff;border:1px solid var(--g200);border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh)}
+.photo-ba-card{background:#fff;border:1px solid var(--g200);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--sh)}
 .photo-ba-header{padding:14px 20px;border-bottom:1px solid var(--g200);background:var(--g50)}
 .photo-ba-title{font-size:13px;font-weight:600;color:var(--g700)}
 .photo-ba-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
@@ -245,7 +248,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .features-header{max-width:600px;margin-bottom:64px}
 .feat-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .feat-col-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-bottom:14px;border-bottom:1px solid var(--g200);margin-bottom:4px}
-.fi{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--g200);align-items:flex-start;transition:padding-left .18s}
+.fi{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--g200);align-items:flex-start;transition:padding-left .25s var(--ease-out)}
 .fi:hover{padding-left:4px}
 .fi:last-child{border-bottom:none}
 .fi-ico{width:32px;height:32px;min-width:32px;border-radius:8px;background:var(--accent);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;margin-top:1px}
@@ -255,8 +258,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .solution-header{text-align:center;max-width:620px;margin:0 auto 68px}
 .solution-header .sub{margin:0 auto}
 .pillar-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pillar-card{background:#fff;border:1.5px solid var(--g200);border-radius:var(--radius);padding:36px 32px;transition:border-color .2s,box-shadow .2s}
-.pillar-card:hover{border-color:var(--accent);box-shadow:0 0 0 4px rgba(74,103,65,.07)}
+.pillar-card{background:#fff;border:1.5px solid var(--g200);border-radius:var(--radius-lg);padding:40px 36px;transition:border-color .25s var(--ease-out),box-shadow .25s var(--ease-out),transform .25s var(--ease-out)}
+.pillar-card:hover{border-color:var(--accent);box-shadow:0 0 0 4px rgba(74,103,65,.07);transform:translateY(-2px)}
 .pc-num{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.06em;margin-bottom:14px}
 .pc-title{font-family:var(--heading);font-size:22px;font-weight:400;letter-spacing:-.01em;margin-bottom:12px}
 .pc-desc{font-size:14px;color:var(--g500);line-height:1.75;font-weight:300}
@@ -264,7 +267,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .ptag{font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--g100);border:1px solid var(--g200);color:var(--g700)}
 #process{background:var(--g50)}
 .process-header{max-width:600px;margin-bottom:68px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--g200);border-radius:var(--radius);overflow:hidden}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--g200);border-radius:var(--radius-lg);overflow:hidden}
 .step{background:#fff;padding:36px 30px}
 .step-n{font-size:12px;font-weight:700;color:var(--g300);letter-spacing:.04em;margin-bottom:16px;display:flex;align-items:center;gap:10px}
 .step-n::after{content:'';flex:1;height:1px;background:var(--g200)}
@@ -273,7 +276,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .process-cta{text-align:center;margin-top:44px}
 #intel{background:#fff}
 .intel-layout{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
-.intel-card{background:var(--g50);border:1px solid var(--g200);border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh)}
+.intel-card{background:var(--g50);border:1px solid var(--g200);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--sh-lg)}
 .ic-hdr{padding:16px 20px;border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between}
 .ic-htitle{font-size:12px;font-weight:600;color:var(--g700)}
 .ic-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:var(--radius-sm);background:var(--accent-light);color:var(--accent);border:1px solid var(--accent-border)}
@@ -290,9 +293,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .intel-bullet strong{color:var(--black);display:block;margin-bottom:3px;font-size:14px}
 #results{background:var(--g50)}
 .results-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;gap:40px}
-.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--g200);border-radius:var(--radius);overflow:hidden;margin-bottom:36px}
+.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--g200);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:36px}
 .metric{background:#fff;padding:36px 32px}
-.metric-n{font-family:var(--heading);font-size:52px;font-weight:700;letter-spacing:-.05em;color:var(--black);line-height:1;margin-bottom:8px}
+.metric-n{font-family:var(--heading);font-size:48px;font-weight:700;letter-spacing:-.04em;color:var(--black);line-height:1;margin-bottom:8px}
 .metric-label{font-size:14px;color:var(--g500);line-height:1.5}
 .results-cta{text-align:center;margin-top:8px}
 /* Pricing */
@@ -300,13 +303,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .pricing-header{text-align:center;max-width:620px;margin:0 auto 68px}
 .pricing-header .sub{margin:0 auto}
 .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:960px;margin:0 auto}
-.price-card{background:var(--g50);border:1.5px solid var(--g200);border-radius:var(--radius);padding:36px 30px;text-align:center;transition:border-color .2s,box-shadow .2s;display:flex;flex-direction:column}
-.price-card:hover{box-shadow:var(--sh);border-color:var(--g300)}
-.price-card.featured{border-color:var(--accent);background:#fff;box-shadow:var(--sh),0 0 0 4px rgba(74,103,65,.07)}
+.price-card{background:var(--g50);border:1.5px solid var(--g200);border-radius:var(--radius-lg);padding:40px 32px;text-align:center;transition:border-color .25s var(--ease-out),box-shadow .25s var(--ease-out),transform .25s var(--ease-out);display:flex;flex-direction:column}
+.price-card:hover{box-shadow:var(--sh);border-color:var(--g300);transform:translateY(-2px)}
+.price-card.featured{border-color:var(--accent);background:#fff;box-shadow:var(--sh-lg),0 0 0 4px rgba(74,103,65,.07);transform:translateY(-4px)}
 .price-badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;min-height:18px}
 .price-name{font-family:var(--heading);font-size:20px;font-weight:400;letter-spacing:-.01em;margin-bottom:6px}
-.price-amt{font-family:var(--heading);font-size:48px;font-weight:700;letter-spacing:-.04em;color:var(--black);line-height:1;margin-bottom:4px}
-.price-amt span{font-size:18px;font-weight:600;color:var(--g400);letter-spacing:0}
+.price-amt{font-family:var(--heading);font-size:44px;font-weight:700;letter-spacing:-.03em;color:var(--black);line-height:1;margin-bottom:4px}
+.price-amt span{font-size:16px;font-weight:400;color:var(--g400);letter-spacing:0;font-family:var(--body)}
 .price-term{font-size:13px;color:var(--g400);margin-bottom:24px}
 .price-features{text-align:left;margin-bottom:28px;flex:1}
 .price-feat{font-size:13px;color:var(--g500);padding:8px 0;border-bottom:1px solid var(--g200);display:flex;align-items:center;gap:8px}
@@ -320,26 +323,26 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .faq-layout{display:grid;grid-template-columns:360px 1fr;gap:96px;align-items:flex-start}
 .faq-left{position:sticky;top:84px}
 .faq-left .sub{margin-top:14px}
-.faq-cta-link{display:inline-block;margin-top:28px;font-size:14px;font-weight:600;color:var(--black);text-decoration:underline;text-underline-offset:3px;transition:color .15s}
+.faq-cta-link{display:inline-block;margin-top:28px;font-size:14px;font-weight:600;color:var(--black);text-decoration:underline;text-underline-offset:3px;transition:color .15s var(--ease-out)}
 .faq-cta-link:hover{color:var(--accent)}
 .faq-list{border-top:1px solid var(--g200)}
 .faq-item{border-bottom:1px solid var(--g200)}
 .faq-q{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;cursor:pointer;user-select:none}
 .faq-qt{display:flex;align-items:center;gap:16px;font-size:15px;font-weight:600;color:var(--black)}
 .faq-num{font-size:12px;font-weight:700;color:var(--g300);letter-spacing:.04em;min-width:28px}
-.faq-ico{width:20px;height:20px;min-width:20px;border-radius:50%;border:1.5px solid var(--g300);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--g400);transition:all .25s;line-height:1;flex-shrink:0}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-ico{width:20px;height:20px;min-width:20px;border-radius:50%;border:1.5px solid var(--g300);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--g400);transition:all .25s var(--ease-out);line-height:1;flex-shrink:0}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease-out)}
 .faq-ai{padding:0 0 20px 44px;font-size:14px;color:var(--g500);line-height:1.78}
 .faq-item.open .faq-a{max-height:240px}
 .faq-item.open .faq-ico{background:var(--black);border-color:var(--black);color:#fff;transform:rotate(45deg)}
 #cta{padding:100px 0}
-.cta-card{background:var(--accent);border-radius:var(--radius);padding:100px 80px;text-align:center;position:relative;overflow:hidden}
+.cta-card{background:var(--accent);border-radius:var(--radius-xl);padding:100px 80px;text-align:center;position:relative;overflow:hidden}
 .cta-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.12) 0%,transparent 55%);pointer-events:none}
 .cta-ey{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:#fff;border:none;padding:6px 16px;border-radius:var(--radius-sm);margin-bottom:28px;position:relative}
 .cta-h2{font-family:var(--heading);font-size:clamp(42px,6vw,72px);font-weight:400;letter-spacing:-.02em;line-height:1.06;color:#fff;margin-bottom:22px;position:relative}
 .cta-h2 em{font-style:italic}
 .cta-sub{font-size:17px;color:rgba(255,255,255,.55);max-width:460px;margin:0 auto 48px;line-height:1.7;position:relative;font-weight:300}
-.btn-white{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--black);font-size:13px;font-weight:400;letter-spacing:0;padding:12px 28px;border-radius:var(--radius-sm);text-decoration:none;box-shadow:0 4px 20px rgba(50,48,47,.3);transition:transform .15s,box-shadow .15s;position:relative}
+.btn-white{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--black);font-size:13px;font-weight:400;letter-spacing:0;padding:14px 28px;border-radius:var(--radius-sm);text-decoration:none;box-shadow:0 4px 20px rgba(50,48,47,.3);transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out);position:relative}
 .btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(50,48,47,.4)}
 .cta-note{margin-top:18px;font-size:13px;color:rgba(255,255,255,.3);position:relative}
 footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
@@ -347,7 +350,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
 .footer-logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;letter-spacing:-.03em;color:var(--black);margin-bottom:10px}
 .footer-tag{font-size:13px;color:var(--g400);max-width:340px;line-height:1.6}
 .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--g200);font-size:13px;color:var(--g400)}
-.r{opacity:0;transform:translateY(8px);transition:opacity .4s cubic-bezier(0.25,0.1,0.25,1),transform .4s cubic-bezier(0.25,0.1,0.25,1)}
+.r{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
 .r.in{opacity:1;transform:translateY(0)}
 .d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
 @media(max-width:900px){
@@ -364,6 +367,14 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
   .browser-body{grid-template-columns:1fr}
   .bsidebar{display:none}
   .db-kpis{grid-template-columns:1fr 1fr}
+  #founder [style*="grid-template-columns:1fr 1fr 1fr"]{grid-template-columns:1fr!important}
+  .photo-ba-body{grid-template-columns:1fr}
+  .photo-ba-callouts{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .r{transition:none!important;opacity:1!important;transform:none!important}
+  .r.in{transition:none!important}
+  *{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
 }
 </style>
 </head>
@@ -373,9 +384,9 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
   <div class="nav-i">
     <a href="#" class="logo">
       <div class="lm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="24" height="24" fill="none"><path d="M6 20C6 12 12 6 22 6H26C36 6 42 12 42 20C42 28 36 34 26 34H20L12 40V34C8.5 32 6 27 6 20Z" stroke="#32302F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 21C15 21 17 14 19.5 14C22 14 22 28 24.5 28C27 28 27 16 29 16C31 16 32 22 33 22" stroke="#32302F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <span class="ln">RevWhisper</span>
+      <span class="ln"><span style="color:var(--accent)">Rev</span>Whisper</span>
     </a>
-    <a href="get-started" class="btn-pill" style="background:var(--accent);color:#fff">Book a strategy call</a>
+    <a href="get-started" class="btn-pill">Free listing audit</a>
   </div>
 </nav>
 
@@ -383,14 +394,14 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
   <div class="hero-glow"></div>
   <div class="w">
     <div class="r"><div class="hero-badge-wrap"><svg class="hero-badge-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 64 64"><path d="M60.9 45.487l-.966-2.305-1.475-3.27-.062-.062a661.83 661.83 0 0 0-14.15-28.957l-.198-.384-1.524-3.073a18.4 18.4 0 0 0-2.305-3.52A10.35 10.35 0 0 0 32.027 0a10.76 10.76 0 0 0-8.203 3.84 22.1 22.1 0 0 0-2.305 3.52l-1.735 3.395c-4.956 9.615-9.74 19.342-14.163 28.957l-.062.124c-.384 1.053-.892 2.13-1.413 3.284-.322.702-.644 1.47-.966 2.305a14.4 14.4 0 0 0-.768 6.914 13.63 13.63 0 0 0 8.327 10.631 13.16 13.16 0 0 0 5.192 1.028 14.57 14.57 0 0 0 1.66-.124 16.93 16.93 0 0 0 6.406-2.18 32.44 32.44 0 0 0 7.943-6.666 33.62 33.62 0 0 0 7.943 6.666 16.92 16.92 0 0 0 6.406 2.18c.55.073 1.105.114 1.66.124 1.783.018 3.55-.332 5.192-1.028a13.63 13.63 0 0 0 8.327-10.631 12.11 12.11 0 0 0-.582-6.852zM32.026 48.82c-3.457-4.362-5.7-8.45-6.468-11.92-.314-1.277-.38-2.6-.198-3.903.127-.965.48-1.886 1.028-2.7a6.79 6.79 0 0 1 5.638-2.825c2.236-.086 4.362.974 5.638 2.813a6.17 6.17 0 0 1 1.028 2.69 10.3 10.3 0 0 1-.198 3.903c-.768 3.395-3 7.435-6.468 11.92zm25.562 3c-.5 3.337-2.7 6.166-5.836 7.435a9.7 9.7 0 0 1-4.857.706 12.6 12.6 0 0 1-4.87-1.66 29.91 29.91 0 0 1-7.298-6.195c4.225-5.192 6.8-9.913 7.757-14.163a16.11 16.11 0 0 0 .322-5.452c-.238-1.567-.832-3.06-1.735-4.362-2.062-2.942-5.453-4.666-9.045-4.597-3.572-.046-6.942 1.65-9.033 4.547-.903 1.303-1.497 2.794-1.735 4.362a13.31 13.31 0 0 0 .322 5.452c.966 4.225 3.593 9.033 7.757 14.225a28.79 28.79 0 0 1-7.298 6.195 12.6 12.6 0 0 1-4.882 1.71 10.26 10.26 0 0 1-4.87-.644C9.16 58.12 6.94 55.292 6.45 51.954a10.61 10.61 0 0 1 .582-4.956c.198-.644.508-1.24.83-2.044.446-1.028.966-2.12 1.475-3.2l.062-.124c4.424-9.54 9.157-19.28 14.1-28.772l.186-.458 1.536-2.95a14.05 14.05 0 0 1 1.846-2.838 6.73 6.73 0 0 1 10.247 0 13.87 13.87 0 0 1 1.747 2.813l1.536 2.95.186.384c4.87 9.553 9.628 19.28 14.04 28.834v.062c.508 1.028.966 2.18 1.475 3.2.322.768.644 1.413.83 2.044a10.81 10.81 0 0 1 .446 4.956z" fill="#ff5a5f" fill-rule="evenodd"/></svg><div class="hero-badge"><div class="hero-dot"></div>Airbnb Revenue Acceleration</div></div></div>
-    <h1 class="hero-h1 r d1">Your Airbnb should be making <em class="em-mark">more money.</em></h1>
-    <p class="hero-sub r d2">Revwhisper tracks your Airbnb search position daily, deploys algorithm-timed pricing, and optimizes every part of your listing so you earn more without lifting a finger.</p>
+    <h1 class="hero-h1 r d1">Every empty night is money you are <em class="em-mark">never getting back.</em></h1>
+    <p class="hero-sub r d2">RevWhisper is the full-stack revenue optimization service for Airbnb hosts. We manage your pricing, listing copy, photos, ranking, and promotions so your property earns more every single month. No dashboards to learn. No guesswork. We do the work.</p>
     <div class="hero-actions r d2">
-      <a href="get-started" class="btn-primary">Book your free strategy call →</a>
-      <a href="#problem" class="btn-outline">See how it works</a>
+      <a href="get-started" class="btn-primary">Get your free listing audit →</a>
+      <a href="#problem" class="btn-outline">See what the algorithm is hiding</a>
     </div>
     <div class="hero-trust r d3">
-      <span class="ht-item">✓ Fully managed</span>
+      <span class="ht-item">✓ Built by Airbnb hosts, for Airbnb hosts</span>
       <div class="ht-sep"></div>
       <span class="ht-item">✓ Revenue-backed guarantee</span>
       <div class="ht-sep"></div>
@@ -406,7 +417,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
         </div>
         <div class="browser-body">
           <div class="bsidebar">
-            <div class="blogo" style="font-family:var(--heading)">RevWhisper</div>
+            <div class="blogo" style="font-family:var(--heading)"><span style="color:var(--accent)">Rev</span>Whisper</div>
             <div class="slink on"><span class="si"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span> Overview</div>
             <div class="slink"><span class="si"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22,7 13.5,15.5 8.5,10.5 2,17"/><polyline points="16,7 22,7 22,13"/></svg></span> Rankings</div>
             <div class="slink"><span class="si"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span> Revenue</div>
@@ -518,15 +529,15 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
   <div class="w">
     <div class="problem-layout">
       <div>
-        <span class="eyebrow r">The Problem</span>
-        <h2 class="h2 r d1">Most hosts are optimizing <em class="em-mark">blind.</em></h2>
-        <p class="sub r d2">You're putting in the effort: the pricing tool, the photos, the tweaks. But without the right data, you're guessing. And that guessing costs you thousands every year.</p>
+        <span class="eyebrow r">Sound Familiar?</span>
+        <h2 class="h2 r d1">You are doing everything right and still <em class="em-mark">losing.</em></h2>
+        <p class="sub r d2">You bought the pricing tool. You upgraded the photos. You added every amenity the Facebook groups told you to. And revenue is still flat. Or worse. Here is what is actually going on.</p>
         <div class="pain-items r d2">
-          <div class="pain-item"><div class="pain-n">01</div><div><div class="pain-title">No visibility into your ranking position</div><div class="pain-desc">Most ranking and pricing tools give you a blended average and call it a day. Nobody is showing you where you actually appear for each open night, across different guest counts and booking windows.</div></div></div>
-          <div class="pain-item"><div class="pain-n">02</div><div><div class="pain-title">Your photos are no longer shown in the order you set them</div><div class="pain-desc">Airbnb's algorithm now dynamically reorders your photos based on what guests are searching for. A guest filtering for a pool may see your pool photo first, regardless of your intended order. That means photo strategy can no longer focus on just the cover image. Every photo across your entire listing needs to perform on its own.</div></div></div>
-          <div class="pain-item"><div class="pain-n">03</div><div><div class="pain-title">No real understanding of your competitive landscape</div><div class="pain-desc">Pricing in isolation only tells half the story. Without monitoring the supply, availability, and pricing of similar listings in your market, you have no way to know when to compete aggressively on price or when to surge because real supply has dried up.</div></div></div>
-          <div class="pain-item"><div class="pain-n">04</div><div><div class="pain-title">Promotions without a strategy behind them</div><div class="pain-desc">Running a discount is easy. Knowing whether it should be 20% or 60% is the hard part. The size of a promotion directly impacts where you rank, and most hosts have no data to guide that decision. Too small and it does nothing for visibility. Too large and you leave revenue on the table.</div></div></div>
-          <div class="pain-item"><div class="pain-n">05</div><div><div class="pain-title">Incomplete listing, incomplete results</div><div class="pain-desc">A listing is more than a title, description, and a few amenities. The back-end settings, rule configurations, and platform features that most hosts overlook are some of the biggest quiet drivers of search performance. The more completely you fill out your listing, the more the algorithm rewards you.</div></div></div>
+          <div class="pain-item"><div class="pain-n">01</div><div><div class="pain-title">New listings pop up in your market every single week</div><div class="pain-desc">Supply keeps rising. Every month there are more listings competing for the same guests. Your occupancy is slipping and you can feel it, but you have no idea where you actually rank or why you are being buried.</div></div></div>
+          <div class="pain-item"><div class="pain-n">02</div><div><div class="pain-title">You have spent thousands on amenities and revenue is still flat</div><div class="pain-desc">Everyone told you to add the hot tub, the fire pit, the game room. You did all of it. But every other host did too. At the end of the day, a house is a house. The amenity arms race does not end. But it stopped moving the needle a long time ago.</div></div></div>
+          <div class="pain-item"><div class="pain-n">03</div><div><div class="pain-title">You are competing blind against hosts you have never seen</div><div class="pain-desc">You have no idea what your competitors are charging, when they are filling up, or why they are ranking above you. You are making pricing decisions in a vacuum while the hosts who are beating you have a completely different picture of the market.</div></div></div>
+          <div class="pain-item"><div class="pain-n">04</div><div><div class="pain-title">You keep running discounts and nothing changes</div><div class="pain-desc">You threw up a 20% promotion last month. Nothing happened. Then you tried 40%. Still crickets. The problem is not whether you discount. It is that nobody is telling you the right size, the right timing, or how it actually impacts where you show up in search.</div></div></div>
+          <div class="pain-item"><div class="pain-n">05</div><div><div class="pain-title">It is not a supply issue. It is a visibility issue</div><div class="pain-desc">Before you go spend $30,000 on the next trendy amenity, ask yourself: have you actually maxed out what you already have on the platform? Most hosts have not filled out half the settings that drive search ranking. The opportunity is not more stuff. It is better use of what is already there.</div></div></div>
         </div>
       </div>
       <div class="r d2">
@@ -555,7 +566,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
 
         <!-- Living Room Before / After -->
         <div class="photo-ba-card" style="margin-top:12px">
-          <div class="photo-ba-header"><span class="photo-ba-title">Living Room — Photo Optimization</span></div>
+          <div class="photo-ba-header"><span class="photo-ba-title">Living Room Photo Optimization</span></div>
           <div class="photo-ba-body">
             <div class="photo-ba-frame">
               <span class="photo-ba-label before">Before</span>
@@ -582,7 +593,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
 
         <!-- Backyard Before / After -->
         <div class="photo-ba-card" style="margin-top:12px">
-          <div class="photo-ba-header"><span class="photo-ba-title">Backyard — Photo Optimization</span></div>
+          <div class="photo-ba-header"><span class="photo-ba-title">Backyard Photo Optimization</span></div>
           <div class="photo-ba-body">
             <div class="photo-ba-frame">
               <span class="photo-ba-label before">Before</span>
@@ -609,7 +620,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
       </div>
     </div>
     <div style="text-align:center;margin-top:48px" class="r d3">
-      <a href="get-started" class="btn-primary">Find out what you are missing →</a>
+      <a href="get-started" class="btn-primary">Get your free listing audit →</a>
     </div>
   </div>
 </section>
@@ -617,9 +628,9 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
 <section id="agitate">
   <div class="w">
     <div class="agitate-header r">
-      <span class="eyebrow">Why It Matters</span>
-      <h2 class="h2">Every unbooked night is <em class="em-mark">revenue</em> you will never get back.</h2>
-      <p class="sub">The Airbnb algorithm works against passive hosts, and the damage compounds in silence. Here is what is happening behind the scenes.</p>
+      <span class="eyebrow">What Happens If You Do Nothing</span>
+      <h2 class="h2">Every empty night is money you will <em class="em-mark">never</em> get back.</h2>
+      <p class="sub">While you wait, the algorithm is quietly pushing your listing further down the page. The damage compounds daily and most hosts never realize it until the calendar is empty.</p>
     </div>
     <div class="agitate-grid r d1">
       <div class="ag-card full">
@@ -648,13 +659,84 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
     <div class="rw-callout r d2">
       <div class="rw-callout-bubble">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" style="flex-shrink:0;margin-top:2px" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <p>No one is tracking where your listing appears for your actual open nights, by check-in date, booking window, or guest filter. Until Revwhisper, this data simply did not exist for individual hosts.</p>
+        <p>The average host we audit is leaving over $21,000 a year on the table. Not because their property is bad. It is because the algorithm does not know it exists. That is the difference between guessing and whispering.</p>
       </div>
     </div>
 
     <div style="text-align:center;margin-top:44px" class="r d2">
-      <a href="get-started" class="btn-primary">See what you are missing. Book a call →</a>
+      <a href="get-started" class="btn-primary">See what your listing is leaving on the table →</a>
     </div>
+  </div>
+</section>
+
+<!-- THE SOLUTION — StoryBrand "Guide" introduction -->
+<section id="solution" style="background:#fff">
+  <div class="w">
+    <div class="solution-header r">
+      <span class="eyebrow">There Is a Better Way</span>
+      <h2 class="h2">You do not need another amenity. You need a <em class="em-mark">revenue engine.</em></h2>
+      <p class="sub">RevWhisper is a fully managed optimization program. We handle pricing, photos, copy, promotions, and review responses. You stop guessing. You start whispering.</p>
+    </div>
+    <div class="pillar-grid r d1">
+      <div class="pillar-card">
+        <div class="pc-num">PILLAR 01</div>
+        <div class="pc-title">Revenue Optimization</div>
+        <p class="pc-desc">Dynamic pricing that goes beyond market comps. We track your per-day ranking, time promotions to algorithmic windows, monitor competitor gaps, and build a booking pace strategy that catches slowdowns before they become vacancies.</p>
+        <div class="pc-tags"><span class="ptag">Ranking Tracking</span><span class="ptag">Promo Timing</span><span class="ptag">Gap Night Fill</span><span class="ptag">Competitor Monitor</span></div>
+      </div>
+      <div class="pillar-card">
+        <div class="pc-num">PILLAR 02</div>
+        <div class="pc-title">Listing Optimization</div>
+        <p class="pc-desc">Every photo, word, and amenity tag researched, written, and engineered for Airbnb's algorithm and your specific guest. Seasonal rotations keep your boost cycle active and your listing ranking year-round.</p>
+        <div class="pc-tags"><span class="ptag">Photo Pipeline</span><span class="ptag">Copy and Keywords</span><span class="ptag">Review Responses</span><span class="ptag">Seasonal Refresh</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px" class="r d2">
+      <div><a href="get-started" class="btn-primary">Get your free listing audit →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER STORY — StoryBrand "Guide" credibility -->
+<section id="founder" style="background:var(--black);color:#fff">
+  <div class="w">
+    <div style="max-width:720px;margin:0 auto;text-align:center" class="r">
+      <span class="eyebrow" style="color:var(--g400)">Why We Built This</span>
+      <h2 style="font-family:var(--heading);font-size:clamp(36px,4.8vw,56px);font-weight:400;letter-spacing:-.02em;line-height:1.1;color:#fff;margin-bottom:22px">We did not build RevWhisper for <em style="font-style:italic;color:#fff" class="em-mark-w">clients.</em> We built it for ourselves.</h2>
+      <p style="font-size:16px;color:rgba(255,255,255,.55);line-height:1.75;max-width:580px;margin:0 auto 36px;font-weight:300">RevWhisper started because we own short-term rentals and we were tired of guessing. We needed a system to track our own ranking, optimize our own listings, and fill our own calendars. So we built one.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:36px" class="r d1">
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:28px 20px;text-align:center">
+          <div style="font-family:var(--heading);font-size:32px;font-weight:700;letter-spacing:-.04em;color:#fff;line-height:1;margin-bottom:6px">Daily</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.45)">We use RevWhisper on our own listings every day</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:28px 20px;text-align:center">
+          <div style="font-family:var(--heading);font-size:32px;font-weight:700;letter-spacing:-.04em;color:#fff;line-height:1;margin-bottom:6px">Owners</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.45)">We are Airbnb hosts, not just a software company</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:28px 20px;text-align:center">
+          <div style="font-family:var(--heading);font-size:32px;font-weight:700;letter-spacing:-.04em;color:#fff;line-height:1;margin-bottom:6px">Same</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.45)">The results we deliver to clients are the results we demand for ourselves</div>
+        </div>
+      </div>
+      <p style="font-size:15px;color:rgba(255,255,255,.45);line-height:1.7;max-width:560px;margin:0 auto;font-weight:300" class="r d2">Every strategy we deploy on your listing is one we have tested and proven on our own portfolio first. We have skin in the game. That is the difference between a tool that sells you a dashboard and a team that actually understands what it feels like when your calendar is empty.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE PLAN — StoryBrand "Plan" (Audit → Optimize → Grow) -->
+<section id="process">
+  <div class="w">
+    <div class="process-header r">
+      <span class="eyebrow">How It Works</span>
+      <h2 class="h2">Three steps to more <em class="em-mark">revenue.</em> You barely have to move.</h2>
+      <p class="sub">No complex setup. No steep learning curve. We audit your listing, execute every change, and manage ongoing performance.</p>
+    </div>
+    <div class="steps r d1">
+      <div class="step"><div class="step-n">STEP 01</div><div class="step-title">Audit</div><p class="step-desc">Full audit of your listing, market, competitors, and guest profile. You receive a Listing Health Score and a custom optimization plan.</p></div>
+      <div class="step"><div class="step-n">STEP 02</div><div class="step-title">Optimize</div><p class="step-desc">We execute everything: pricing, photos, copy, promotions, and review responses. Full-stack optimization, fully managed.</p></div>
+      <div class="step"><div class="step-n">STEP 03</div><div class="step-title">Grow</div><p class="step-desc">Ongoing optimization, seasonal rotations, and real-time adjustments. Track it all through your Revwhisper dashboard.</p></div>
+    </div>
+    <div class="process-cta r d2"><a href="get-started" class="btn-primary">Start with your free audit →</a></div>
   </div>
 </section>
 
@@ -663,8 +745,8 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
   <div class="w">
     <div style="text-align:center;max-width:620px;margin:0 auto 52px" class="r">
       <span class="eyebrow">Platform Intelligence</span>
-      <h2 class="h2">We use what Airbnb gives you. Most hosts <em class="em-mark">don't.</em></h2>
-      <p class="sub" style="margin:0 auto">Airbnb provides powerful analytics and promotional tools inside every host account. We turn them into a competitive advantage.</p>
+      <h2 class="h2">Everyone is trying to leave Airbnb. We help you <em class="em-mark">win on it.</em></h2>
+      <p class="sub" style="margin:0 auto">The industry says build your direct booking site. We disagree. You are never going to out-market Airbnb. Instead of fighting the platform, we hitch our wagon to it and use every tool it gives you that other hosts ignore.</p>
     </div>
     <div class="ab-grid r d1">
       <div class="ab-card">
@@ -744,8 +826,16 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
         </div>
       </div>
     </div>
+    <!-- Airbnb-first contrarian callout -->
+    <div class="rw-callout r d2" style="margin-top:36px">
+      <div class="rw-callout-bubble">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" style="flex-shrink:0;margin-top:2px" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <p>While everyone else is chasing direct bookings and trying to leave the platform, we believe Airbnb should be your best friend. You can outperform every host in your market without ever leaving it. The tools are already there. Most hosts just never use them.</p>
+      </div>
+    </div>
+
     <div style="text-align:center;margin-top:48px" class="r d2">
-      <a href="get-started" class="btn-primary">See how we'd optimize your listing →</a>
+      <a href="get-started" class="btn-primary">See how we would optimize your listing →</a>
     </div>
   </div>
 </section>
@@ -755,8 +845,8 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
   <div class="w">
     <div class="edge-layout r">
       <div class="edge-content">
-        <span class="eyebrow">The Revwhisper Edge</span>
-        <h2 class="h2">Your competitors' favorite <em class="em-mark">revenue engine.</em></h2>
+        <span class="eyebrow">Why This Works</span>
+        <h2 class="h2">What we do that nobody else <em class="em-mark">can.</em></h2>
         <div class="edge-items">
           <div class="edge-item">
             <div class="edge-num">01</div>
@@ -780,7 +870,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
             </div>
           </div>
         </div>
-        <div style="margin-top:32px"><a href="get-started" class="btn-primary">See it in action →</a></div>
+        <div style="margin-top:32px"><a href="get-started" class="btn-primary">Get your free listing audit →</a></div>
       </div>
       <div class="edge-dash r d2">
         <div class="browser" style="box-shadow:var(--sh-lg)">
@@ -872,9 +962,9 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
 <section id="features">
   <div class="w">
     <div class="features-header r">
-      <span class="eyebrow">What's Included</span>
-      <h2 class="h2">Built for hosts who want to stop <em class="em-mark">guessing.</em></h2>
-      <p class="sub">Every piece of the optimization stack, fully managed. Nothing left for you to figure out.</p>
+      <span class="eyebrow">Everything We Handle</span>
+      <h2 class="h2">You do not lift a finger. We do <em class="em-mark">all of it.</em></h2>
+      <p class="sub">Every piece of the optimization stack, fully managed. Nothing left for you to figure out. Nothing left to chance.</p>
     </div>
     <div class="feat-cols r d1">
       <div>
@@ -893,58 +983,15 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
         <div class="fi"><div class="fi-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div><div><div class="fi-name">Keyword and Copy Optimization</div><div class="fi-desc">Titles, descriptions, and every text field researched and rewritten for Airbnb search visibility and guest conversion.</div></div></div>
         <div class="fi"><div class="fi-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23,4 23,10 17,10"/><polyline points="1,20 1,14 7,14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg></div><div><div class="fi-name">Seasonal Rotation and Refresh</div><div class="fi-desc">Photos, copy, and keywords rotated each season to keep triggering algorithmic boosts and keep your listing feeling current year-round.</div></div></div>
         <div class="fi"><div class="fi-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="fi-name">Review Response Management</div><div class="fi-desc">Every review responded to with keyword-optimized, personalized replies that reinforce guest trust and improve search visibility.</div></div></div>
-        <div class="fi"><div class="fi-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div><div class="fi-name">Airbnb Analytics Leveraging</div><div class="fi-desc">We analyze your Airbnb booking pace, conversion rates, and host analytics — the data most hosts never look at or know how to draw inferences from, and turn it into actionable strategy.</div></div></div>
+        <div class="fi"><div class="fi-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div><div class="fi-name">Airbnb Analytics Leveraging</div><div class="fi-desc">We analyze your Airbnb booking pace, conversion rates, and host analytics. The data most hosts never look at or know how to draw inferences from, and turn it into actionable strategy.</div></div></div>
       </div>
     </div>
     <div style="text-align:center;margin-top:40px;padding-top:40px;border-top:1px solid var(--g200)" class="r d2">
       <p style="font-size:14px;color:var(--g500);max-width:600px;margin:0 auto 6px">You also receive a <strong style="color:var(--black)">monthly performance report</strong> outlining every enhancement made to your listing and the strategies being deployed, so you are always learning as we work.</p>
     </div>
     <div style="text-align:center;margin-top:28px" class="r d2">
-      <a href="get-started" class="btn-primary">Get the full optimization stack →</a>
+      <a href="get-started" class="btn-primary">Get your free listing audit →</a>
     </div>
-  </div>
-</section>
-
-<section id="solution" style="background:#fff">
-  <div class="w">
-    <div class="solution-header r">
-      <span class="eyebrow">The Solution</span>
-      <h2 class="h2">Introducing the Revwhisper <em class="em-mark">Revenue Uplift Program.</em></h2>
-      <p class="sub">A fully managed, subscription-based acceleration engine. We handle everything: pricing, photos, copy, promotions, and review responses. You collect the revenue.</p>
-    </div>
-    <div class="pillar-grid r d1">
-      <div class="pillar-card">
-        <div class="pc-num">PILLAR 01</div>
-        <div class="pc-title">Revenue Optimization</div>
-        <p class="pc-desc">Dynamic pricing that goes beyond market comps. We track your per-day ranking, time promotions to algorithmic windows, monitor competitor gaps, and build a booking pace strategy that catches slowdowns before they become vacancies.</p>
-        <div class="pc-tags"><span class="ptag">Ranking Tracking</span><span class="ptag">Promo Timing</span><span class="ptag">Gap Night Fill</span><span class="ptag">Competitor Monitor</span></div>
-      </div>
-      <div class="pillar-card">
-        <div class="pc-num">PILLAR 02</div>
-        <div class="pc-title">Listing Optimization</div>
-        <p class="pc-desc">Every photo, word, and amenity tag researched, written, and engineered for Airbnb's algorithm and your specific guest. Seasonal rotations keep your boost cycle active and your listing ranking year-round.</p>
-        <div class="pc-tags"><span class="ptag">Photo Pipeline</span><span class="ptag">Copy and Keywords</span><span class="ptag">Review Responses</span><span class="ptag">Seasonal Refresh</span></div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:36px" class="r d2">
-      <div><a href="get-started" class="btn-primary">Book your free strategy call →</a></div>
-    </div>
-  </div>
-</section>
-
-<section id="process">
-  <div class="w">
-    <div class="process-header r">
-      <span class="eyebrow">How It Works</span>
-      <h2 class="h2">Three steps to more <em class="em-mark">revenue.</em> You barely have to move.</h2>
-      <p class="sub">No complex setup. No steep learning curve. We audit your listing, execute every change, and manage ongoing performance.</p>
-    </div>
-    <div class="steps r d1">
-      <div class="step"><div class="step-n">STEP 01</div><div class="step-title">Audit</div><p class="step-desc">Full audit of your listing, market, competitors, and guest profile. You receive a Listing Health Score and a custom optimization plan.</p></div>
-      <div class="step"><div class="step-n">STEP 02</div><div class="step-title">Optimize</div><p class="step-desc">We execute everything: pricing, photos, copy, promotions, and review responses. Full-stack optimization, fully managed.</p></div>
-      <div class="step"><div class="step-n">STEP 03</div><div class="step-title">Grow</div><p class="step-desc">Ongoing optimization, seasonal rotations, and real-time adjustments. Track it all through your Revwhisper dashboard.</p></div>
-    </div>
-    <div class="process-cta r d2"><a href="get-started" class="btn-primary">Start with your free audit →</a></div>
   </div>
 </section>
 
@@ -952,9 +999,9 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
   <div class="w">
     <div class="intel-layout">
       <div class="r">
-        <span class="eyebrow">The Foundation</span>
-        <h2 class="h2"><em class="em-mark">Data-driven</em> down to the dollar.</h2>
-        <p class="sub">Revwhisper is not just a listing manager. It is a market intelligence operation built around your property and your guests.</p>
+        <span class="eyebrow">Your Market, Decoded</span>
+        <h2 class="h2">We know your market better than <em class="em-mark">you do.</em></h2>
+        <p class="sub">Revwhisper is not just a listing manager. It is a market intelligence operation built around your property, your competitors, and your guests.</p>
         <div class="intel-bullets">
           <div class="intel-bullet"><strong>Guest avatar profiling</strong>Who travels to your market, what they spend, and how they book, all mapped directly into your listing strategy.</div>
           <div class="intel-bullet"><strong>Competitive benchmarking</strong>Your property measured against your actual comp set on occupancy, average daily rate, and search ranking position.</div>
@@ -975,7 +1022,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
       </div>
     </div>
     <div style="text-align:center;margin-top:48px" class="r d3">
-      <a href="get-started" class="btn-primary">See your market intelligence report →</a>
+      <a href="get-started" class="btn-primary">See your market intelligence →</a>
     </div>
   </div>
 </section>
@@ -983,8 +1030,8 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
 <section id="results">
   <div class="w">
     <div class="results-hdr r">
-      <div><span class="eyebrow">Results</span><h2 class="h2" style="margin-bottom:0">Numbers that <em class="em-mark">speak</em> for themselves.</h2></div>
-      <p style="font-size:14px;color:var(--g400);max-width:260px;line-height:1.65">Data from properties in the Revwhisper portfolio. Individual results vary by market and property type.</p>
+      <div><span class="eyebrow">What Success Looks Like</span><h2 class="h2" style="margin-bottom:0">This is what happens when you stop <em class="em-mark">guessing.</em></h2></div>
+      <p style="font-size:14px;color:var(--g400);max-width:260px;line-height:1.65">Real results from properties in the Revwhisper portfolio. We use these same strategies on our own listings.</p>
     </div>
     <div class="metrics-row r d1">
       <div class="metric"><div class="metric-n">27%</div><div class="metric-label">Average revenue uplift within 90 days of enrollment</div></div>
@@ -992,7 +1039,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
       <div class="metric"><div class="metric-n">30 days</div><div class="metric-label">Typical time to first measurable improvement in booking pace</div></div>
     </div>
     <div class="results-cta r d2">
-      <a href="get-started" class="btn-primary">See what's possible for your listing →</a>
+      <a href="get-started" class="btn-primary">Get your free listing audit →</a>
     </div>
   </div>
 </section>
@@ -1002,7 +1049,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
   <div class="w">
     <div class="pricing-header r">
       <span class="eyebrow">Pricing</span>
-      <h2 class="h2">Simple pricing.<br>Serious <em class="em-mark">results.</em></h2>
+      <h2 class="h2">Less than a hot tub. More <em class="em-mark">revenue.</em></h2>
       <p class="sub">One program. Two ways to pay. Portfolio hosts, reach out for custom pricing.</p>
     </div>
     <div class="pricing-grid r d1">
@@ -1027,19 +1074,19 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
         <div class="price-amt">$500<span>/mo</span></div>
         <div class="price-term">Billed annually · Save $3,000/year</div>
         <div class="price-features">
-          <div class="price-feat">Everything in Monthly</div>
           <div class="price-feat">Full revenue optimization engine</div>
           <div class="price-feat">Full listing optimization engine</div>
           <div class="price-feat">Per-day ranking tracking</div>
           <div class="price-feat">Monthly performance report</div>
-          <div class="price-feat">Priority support</div>
+          <div class="price-feat">Revwhisper dashboard access</div>
+          <div class="price-feat">Priority support · Save $3,000/yr</div>
         </div>
         <a href="checkout-form?plan=annual" class="btn-primary">Enroll now →</a>
       </div>
       <div class="price-card">
         <div class="price-badge">10+ PROPERTIES</div>
         <div class="price-name">Enterprise</div>
-        <div class="price-amt" style="font-size:36px;padding-top:6px">Custom</div>
+        <div class="price-amt" style="font-size:36px;padding-top:6px;font-family:var(--heading)">Custom</div>
         <div class="price-term">Custom pricing for portfolios</div>
         <div class="price-features">
           <div class="price-feat">Everything in Annual</div>
@@ -1052,6 +1099,34 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
         <a href="get-started" class="btn-outline">Contact us →</a>
       </div>
     </div>
+    <!-- ROI Comparison: Hot Tub vs RevWhisper -->
+    <div class="r d2" style="max-width:720px;margin:36px auto 0">
+      <div style="background:var(--g50);border:1.5px solid var(--g200);border-radius:var(--radius-lg);overflow:hidden">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--g200);background:#fff">
+          <span class="eyebrow" style="margin-bottom:6px">The Real Math</span>
+          <div style="font-family:var(--heading);font-size:20px;font-weight:400;letter-spacing:-.01em">Before you buy another amenity, <em style="color:var(--accent)">compare the numbers.</em></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center">
+          <div style="padding:18px 16px;border-right:1px solid var(--g200);border-bottom:1px solid var(--g200)"></div>
+          <div style="padding:18px 16px;border-right:1px solid var(--g200);border-bottom:1px solid var(--g200);background:var(--red-bg)">
+            <div style="font-size:12px;font-weight:700;color:var(--red);letter-spacing:.04em;text-transform:uppercase">Hot Tub</div>
+          </div>
+          <div style="padding:18px 16px;border-bottom:1px solid var(--g200);background:var(--green-bg)">
+            <div style="font-size:12px;font-weight:700;color:var(--green);letter-spacing:.04em;text-transform:uppercase">RevWhisper</div>
+          </div>
+          <div style="padding:16px;border-right:1px solid var(--g200);text-align:left;font-size:13px;font-weight:600;color:var(--g700)">Cost</div>
+          <div style="padding:16px;border-right:1px solid var(--g200);font-family:var(--heading);font-size:20px;font-weight:700;color:var(--red)">$15,000<div style="font-size:11px;font-weight:400;color:var(--g400);font-family:var(--body);margin-top:2px">upfront</div></div>
+          <div style="padding:16px;font-family:var(--heading);font-size:20px;font-weight:700;color:var(--green)">$500<div style="font-size:11px;font-weight:400;color:var(--g400);font-family:var(--body);margin-top:2px">per month</div></div>
+          <div style="padding:16px;border-right:1px solid var(--g200);border-top:1px solid var(--g200);text-align:left;font-size:13px;font-weight:600;color:var(--g700)">Additional monthly revenue</div>
+          <div style="padding:16px;border-right:1px solid var(--g200);border-top:1px solid var(--g200);font-family:var(--heading);font-size:20px;font-weight:700;color:var(--red)">~$2,000</div>
+          <div style="padding:16px;border-top:1px solid var(--g200);font-family:var(--heading);font-size:20px;font-weight:700;color:var(--green)">$3,000–$6,000+</div>
+          <div style="padding:16px;border-right:1px solid var(--g200);border-top:1px solid var(--g200);text-align:left;font-size:13px;font-weight:600;color:var(--g700)">Breakeven</div>
+          <div style="padding:16px;border-right:1px solid var(--g200);border-top:1px solid var(--g200);font-size:14px;font-weight:600;color:var(--red)">7+ months</div>
+          <div style="padding:16px;border-top:1px solid var(--g200);font-size:14px;font-weight:600;color:var(--green)">Month 1</div>
+        </div>
+      </div>
+    </div>
+
     <div class="price-guarantee r d2">
       <div class="price-guarantee-title">Revenue-Backed Guarantee</div>
       <div class="price-guarantee-desc">If our revenue uplift doesn't at least cover your service fee, we credit you back. We only win when you do.</div>
@@ -1065,8 +1140,8 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
       <div class="faq-left r">
         <span class="eyebrow">FAQ</span>
         <h2 class="h2">Any <em class="em-mark">questions?</em></h2>
-        <p class="sub">See the answers below or book a call and we will answer anything you need.</p>
-        <a href="get-started" class="faq-cta-link">Book a strategy call →</a>
+        <p class="sub">See the answers below or get your free audit and we will answer everything on the call.</p>
+        <a href="get-started" class="faq-cta-link">Get your free listing audit →</a>
       </div>
       <div class="faq-list r d1">
         <div class="faq-item"><div class="faq-q"><div class="faq-qt"><span class="faq-num">(01)</span> Do I have to make changes myself, or does Revwhisper handle execution?</div><div class="faq-ico">+</div></div><div class="faq-a"><div class="faq-ai">Revwhisper handles all execution. We do the work: pricing configuration, photo optimization, copy rewrites, promotion timing, and review responses. You are informed, not involved.</div></div></div>
@@ -1084,10 +1159,10 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
 <section id="cta">
   <div class="w">
     <div class="cta-card r">
-      <div class="cta-ey">Start now</div>
-      <h2 class="cta-h2">Stop guessing. Start <em class="em-mark-w">earning.</em></h2>
-      <p class="cta-sub">Book a free strategy call. We will show you exactly where your listing is leaking revenue and walk you through what we would fix first.</p>
-      <a href="get-started" class="btn-white">Book your free strategy call →</a>
+      <div class="cta-ey">Your listing is leaving money on the table</div>
+      <h2 class="cta-h2">Stop guessing. Start <em class="em-mark-w">whispering.</em></h2>
+      <p class="cta-sub">Book a free listing audit. We will show you exactly where your listing is leaking revenue, what your competitors are doing differently, and the first changes we would make.</p>
+      <a href="get-started" class="btn-white">Get your free listing audit →</a>
       <p class="cta-note">No obligation. No pressure. Just data.</p>
     </div>
   </div>
@@ -1097,8 +1172,8 @@ footer{padding:48px 0 36px;border-top:1px solid var(--g200)}
   <div class="w">
     <div class="footer-grid">
       <div>
-        <div class="footer-logo"><div class="lm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="24" height="24" fill="none"><path d="M6 20C6 12 12 6 22 6H26C36 6 42 12 42 20C42 28 36 34 26 34H20L12 40V34C8.5 32 6 27 6 20Z" stroke="#32302F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 21C15 21 17 14 19.5 14C22 14 22 28 24.5 28C27 28 27 16 29 16C31 16 32 22 33 22" stroke="#32302F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div> <span style="font-family:var(--heading);font-weight:600">RevWhisper</span></div>
-        <p class="footer-tag">A revenue intelligence agent that layers into your Airbnb listing to accelerate performance and maximize earnings.</p>
+        <div class="footer-logo"><div class="lm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="24" height="24" fill="none"><path d="M6 20C6 12 12 6 22 6H26C36 6 42 12 42 20C42 28 36 34 26 34H20L12 40V34C8.5 32 6 27 6 20Z" stroke="#32302F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 21C15 21 17 14 19.5 14C22 14 22 28 24.5 28C27 28 27 16 29 16C31 16 32 22 33 22" stroke="#32302F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div> <span style="font-family:var(--heading);font-weight:600"><span style="color:var(--accent)">Rev</span>Whisper</span></div>
+        <p class="footer-tag">Built by Airbnb hosts. Used on our own properties daily. Stop guessing. Start whispering.</p>
       </div>
     </div>
     <div class="footer-bottom">
